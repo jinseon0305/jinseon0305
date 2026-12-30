@@ -80,7 +80,7 @@ jobs:
           if len(language_charts) != 1:
               raise SystemExit("Expected one language chart in the Night Green SVG")
           root.remove(language_charts[0])
-          # Reproject the pinned generator's calendar into a shallow, wide strip.
+          # Keep the generator’s isometric calendar and position it in the right panel.
           groups = root.findall(namespace + "g")
           calendar, = [group for group in groups if any(
               rect.get("class", "").startswith("cont-top-")
@@ -90,36 +90,19 @@ jobs:
               "./" + namespace + "polygon[@class='radar']"
           ) is not None]
           total, = root.findall("./" + namespace + "g/" + namespace + "text[@class='fill-strong']")
-          tiles = []
-          for index, tile in enumerate(calendar.findall(namespace + "g")):
-              top, front, side = tile.findall(namespace + "rect")
-              week, day = divmod(index, 7)
-              x = 354 + week * 15.3 - day * 6
-              y = 157 + week * 1.55 + day * 9
-              height = min(92, float(front.attrib["height"]) * 1.1)
-              tiles.append((y, x, height, top.attrib["class"], front.attrib["class"], side.attrib["class"]))
-
           def add(parent, tag, **attrs):
               return ElementTree.SubElement(parent, namespace + tag, attrs)
 
-          def face(parent, points, color):
-              add(parent, "polygon", points=" ".join(f"{x:.2f},{y:.2f}" for x, y in points), **{"class": color})
-
           style, = root.findall(namespace + "style")
           root[:] = [style]
-          root.attrib.update(width="1200", height="340", viewBox="0 0 1200 340")
-          add(root, "rect", x="1", y="1", width="1198", height="338", rx="18", fill="#080d16", stroke="#30363d")
-          add(root, "line", x1="306", x2="306", y1="64", y2="304", stroke="#222c38")
-          radar.set("transform", "translate(153,181) scale(.65)")
+          root.attrib.update(width="1200", height="595", viewBox="0 0 1200 595")
+          add(root, "rect", x="1", y="1", width="1198", height="593", rx="18", fill="#080d16", stroke="#30363d")
+          add(root, "line", x1="306", x2="306", y1="64", y2="549", stroke="#222c38")
+          radar.set("transform", "translate(153,292) scale(.65)")
           root.append(radar)
 
-          strip = add(root, "g")
-          for y, x, h, top_color, front_color, side_color in sorted(tiles):
-              a, b, c, d = (x, y), (x + 13.5, y + 1.37), (x + 8.2, y + 9.37), (x - 5.3, y + 8)
-              at, bt, ct, dt = [(px, py - h) for px, py in (a, b, c, d)]
-              face(strip, (bt, ct, c, b), side_color)
-              face(strip, (dt, ct, c, d), front_color)
-              face(strip, (at, bt, ct, dt), top_color)
+          calendar.set("transform", "translate(330, 0) scale(.68)")
+          root.append(calendar)
 
           add(root, "text", x="1163", y="55", fill="#e6edf3", **{"text-anchor": "end", "font-size": "28", "font-weight": "bold"}).text = total.text
           add(root, "text", x="1163", y="77", fill="#aab5c3", **{"text-anchor": "end", "font-size": "15"}).text = "Total contributions"
