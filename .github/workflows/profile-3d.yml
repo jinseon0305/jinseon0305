@@ -1,0 +1,91 @@
+name: Update 3D contributions
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/profile-3d.yml]
+  schedule:
+    - cron: "17 18 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: profile-3d
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: contribution-image
+          path: profile-3d-contrib/profile-night-rainbow.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          ref: main
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: contribution-image
+          path: ${{ runner.temp }}/contribution-image
+      - name: Publish the SVG to the profile-3d branch
+        run: |
+          image="$RUNNER_TEMP/contribution-image/profile-night-rainbow.svg"
+          python3 - "$image" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          data = Path(sys.argv[1]).read_bytes()
+          if len(data) > 2_000_000 or b"<!" in data or b"<?" in data:
+              raise SystemExit("Unexpected SVG document contents")
+
+          root = ElementTree.fromstring(data)
+          namespace = "{http://www.w3.org/2000/svg}"
+          tags = "svg style rect g animate animateTransform line text title polygon path".split()
+          allowed_tags = {namespace + tag for tag in tags}
+          if root.tag != namespace + "svg":
+              raise SystemExit("Expected an SVG root element")
+          for element in root.iter():
+              has_links = any(
+                  name.lower().startswith("on") or name.rsplit("}", 1)[-1] == "href"
+                  for name in element.attrib
+              )
+              css_values = [element.text or ""] + list(element.attrib.values())
+              has_external_css = any(re.search(r"url\s*\(|@import", value, re.I) for value in css_values)
+              if element.tag not in allowed_tags or has_links or has_external_css:
+                  raise SystemExit("Unexpected SVG element or external reference")
+          PY
+
+          if git ls-remote --exit-code --heads origin refs/heads/profile-3d >/dev/null; then
+            git fetch --depth=1 origin refs/heads/profile-3d
+            git switch --create profile-3d FETCH_HEAD
+          else
+            test "$?" -eq 2
+            git switch --orphan profile-3d
+          fi
+          cp -- "$image" profile-night-rainbow.svg
+          git add -- profile-night-rainbow.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh 3D contribution graph"
+          git push origin HEAD:refs/heads/profile-3d
