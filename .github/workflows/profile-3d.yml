@@ -71,6 +71,17 @@ jobs:
               has_external_css = any(re.search(r"url\s*\(|@import", value, re.I) for value in css_values)
               if element.tag not in allowed_tags or has_links or has_external_css:
                   raise SystemExit("Unexpected SVG element or external reference")
+          # The pinned generator places the language chart in this top-level group.
+          language_charts = [
+              group for group in root.findall(namespace + "g")
+              if group.get("transform") == "translate(40, 520)"
+              and group.find(".//" + namespace + "path") is not None
+          ]
+          if len(language_charts) != 1:
+              raise SystemExit("Expected one language chart in the Night Green SVG")
+          root.remove(language_charts[0])
+          ElementTree.register_namespace("", namespace[1:-1])
+          ElementTree.ElementTree(root).write(sys.argv[1], encoding="utf-8")
           PY
 
           if git ls-remote --exit-code --heads origin refs/heads/profile-3d >/dev/null; then
