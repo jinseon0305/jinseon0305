@@ -21,12 +21,32 @@ I build and ship iOS and Android apps with Flutter. At Keepology, I’m the sole
 
 ## Tech Stack
 
-| Area | Tools |
-| --- | --- |
-| App development | `Flutter` `Dart` `Riverpod` |
-| Native integrations | `Swift` `Kotlin` `CallKit` `HealthKit` `Health Connect` |
-| Subscriptions and monitoring | `RevenueCat` `Firebase Crashlytics` |
-| Build and release | `GitHub Actions` `fastlane` |
+#### Languages
+
+![Dart](https://img.shields.io/badge/Dart-0876A1?style=for-the-badge&logo=dart&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-BF4326?style=for-the-badge&logo=swift&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7044C5?style=for-the-badge&logo=kotlin&logoColor=white)
+
+#### Mobile Development
+
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Riverpod](https://img.shields.io/badge/Riverpod-24537B?style=for-the-badge)
+
+#### Native Integrations
+
+![CallKit](https://img.shields.io/badge/CallKit-353A46?style=for-the-badge&logo=apple&logoColor=white)
+![HealthKit](https://img.shields.io/badge/HealthKit-B93457?style=for-the-badge&logo=apple&logoColor=white)
+![Health Connect](https://img.shields.io/badge/Health%20Connect-176544?style=for-the-badge&logo=android&logoColor=white)
+
+#### Subscriptions & Monitoring
+
+![RevenueCat](https://img.shields.io/badge/RevenueCat-B83A51?style=for-the-badge&logo=revenuecat&logoColor=white)
+![Firebase Crashlytics](https://img.shields.io/badge/Firebase%20Crashlytics-A64F08?style=for-the-badge&logo=firebase&logoColor=white)
+
+#### Build & Release
+
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-205AAF?style=for-the-badge&logo=githubactions&logoColor=white)
+![fastlane](https://img.shields.io/badge/fastlane-247046?style=for-the-badge&logo=fastlane&logoColor=white)
 
 ---
 
