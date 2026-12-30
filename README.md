@@ -42,4 +42,4 @@ I build and ship iOS and Android apps with Flutter. At Keepology, I’m the sole
 
 ## Contributions
 
-![3D GitHub contribution graph in the Night Rainbow theme](https://raw.githubusercontent.com/jinseon0305/jinseon0305/profile-3d/profile-night-rainbow.svg)
+![3D GitHub contribution graph in the Night Green theme](https://raw.githubusercontent.com/jinseon0305/jinseon0305/profile-3d/profile-night-green.svg)
