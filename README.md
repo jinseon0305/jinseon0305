@@ -13,4 +13,4 @@ I build and ship iOS and Android apps with Flutter, from planning through releas
 
 **Shipped:** [Keepology](https://apps.apple.com/kr/app/id6759776733), [FitBuddy](https://apps.apple.com/kr/app/id6475570967), Soodal
 
-[Portfolio (KR)](https://iamulsaner.github.io) | [Email](mailto:jason98.dev@gmail.com)
+[Portfolio (KR)](https://jinseon0305.github.io) | [Email](mailto:jason98.dev@gmail.com)
