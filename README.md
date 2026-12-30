@@ -37,3 +37,9 @@ I build and ship iOS and Android apps with Flutter. At Keepology, I’m the sole
 | [Keepology](https://jinseon0305.github.io/#p-keepology) | Sole mobile engineer on an appetite management app. Built voice check-ins, subscription purchase and restore flows, and home screen widgets for iOS and Android. |
 | [FitBuddy](https://jinseon0305.github.io/#p-fitbuddy) | Built and maintained a social fitness app. Implemented real-time chat over WebSockets, map-based location selection, and workout imports. |
 | [수리의 달인](https://jinseon0305.github.io/#p-soodal) | Built and released a service for requesting local repair quotes. Implemented customer and technician flows, real-time quote and photo exchange, and in-app payments for service passes. |
+
+---
+
+## Contributions
+
+![3D GitHub contribution graph in the Night Rainbow theme](https://raw.githubusercontent.com/jinseon0305/jinseon0305/profile-3d/profile-night-rainbow.svg)
