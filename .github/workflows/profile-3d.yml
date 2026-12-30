@@ -25,7 +25,7 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: contribution-image
-          path: profile-3d-contrib/profile-night-rainbow.svg
+          path: profile-3d-contrib/profile-night-green.svg
           if-no-files-found: error
           retention-days: 1
 
@@ -45,7 +45,7 @@ jobs:
           path: ${{ runner.temp }}/contribution-image
       - name: Publish the SVG to the profile-3d branch
         run: |
-          image="$RUNNER_TEMP/contribution-image/profile-night-rainbow.svg"
+          image="$RUNNER_TEMP/contribution-image/profile-night-green.svg"
           python3 - "$image" <<'PY'
           import re
           import sys
@@ -80,8 +80,8 @@ jobs:
             test "$?" -eq 2
             git switch --orphan profile-3d
           fi
-          cp -- "$image" profile-night-rainbow.svg
-          git add -- profile-night-rainbow.svg
+          cp -- "$image" profile-night-green.svg
+          git add -- profile-night-green.svg
           if git diff --cached --quiet; then
             exit 0
           fi
